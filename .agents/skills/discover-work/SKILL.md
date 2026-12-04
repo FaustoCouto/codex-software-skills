@@ -22,6 +22,6 @@ search result. Create or comment on issues only when the target project's
 documented procedure and the current authorization allow it. Follow that
 procedure's mutation limits and notify the coordinator when required.
 
-Return findings separately by project. Every handoff to the Scrum Master or
+Return findings separately by project. Every handoff to the Tech Lead or
 another skill must include the unchanged original `project_ids=[...]` and the
 exact `target_project_id`.
