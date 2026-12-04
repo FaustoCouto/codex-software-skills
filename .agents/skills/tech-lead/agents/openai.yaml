@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tech Lead"
+  short_description: "Coordinate scoped engineering work and verify integration"
+  default_prompt: "Use $tech-lead with exact project_ids from workspace.yaml."
+policy:
+  allow_implicit_invocation: false

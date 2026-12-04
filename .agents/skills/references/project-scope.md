@@ -20,7 +20,7 @@ Before acting:
 Do not begin project work until this validation succeeds. Example handoff:
 
 ```text
-$qa-issue project_ids=[faustocouto-open-delivery-api,open-delivery-front] target_project_id=faustocouto-open-delivery-api
+$qa-issue project_ids=[open-delivery-api,open-delivery-front] target_project_id=open-delivery-api
 ```
 
 This example uses IDs currently present in `workspace.yaml`; use the exact
@@ -58,7 +58,7 @@ ambiguous, ask rather than silently choosing or widening scope.
 
 ## Multi-project completion
 
-The Scrum Master keeps a task register with at least the original
+The Tech Lead keeps a task register with at least the original
 `project_ids`, each `target_project_id`, subtask and owner, project repository,
 confirmed validation commands and outcomes, and integration validation and
 outcome. A multi-project task is complete only after all applicable confirmed

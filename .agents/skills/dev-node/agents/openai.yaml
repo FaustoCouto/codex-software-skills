@@ -1,0 +1,6 @@
+interface:
+  display_name: "Node.js API Developer"
+  short_description: "Implement API features in the assigned Node.js project"
+  default_prompt: "Use $dev-node with project_ids=[open-delivery-api] and target_project_id=open-delivery-api, or preserve the full original project_ids for a multi-project task."
+policy:
+  allow_implicit_invocation: false

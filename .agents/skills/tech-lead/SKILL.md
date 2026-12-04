@@ -1,9 +1,9 @@
 ---
-name: run-harness
-description: Coordinate scoped project work, preserve handoff scope, and verify project and integration results.
+name: tech-lead
+description: Coordinate scoped engineering work, preserve handoff scope, and verify project and integration results.
 ---
 
-# Scrum Master
+# Tech Lead
 
 Read [the project scope contract](../references/project-scope.md) first.
 Validate `project_ids` against the root `workspace.yaml` before planning. If
@@ -21,7 +21,7 @@ Delegate each project-specific subtask with both the full unchanged list and
 its target, for example:
 
 ```text
-$manage-issue project_ids=[faustocouto-open-delivery-api,open-delivery-front] target_project_id=faustocouto-open-delivery-api
+$manage-issue project_ids=[open-delivery-api,open-delivery-front] target_project_id=open-delivery-api
 ```
 
 This example uses IDs currently in the manifest. Use exact manifest IDs in
@@ -34,6 +34,16 @@ Coordinate discovery, issue selection, implementation, and read-only QA only
 where the project's confirmed procedures support those steps. Keep a separate
 record for every subtask and project target. For code work, verify each change
 and Git operation stays inside that project's own repository and worktree.
+
+For implementation, inspect the target project's `workflow_files.role_skills`.
+When it maps a specialized implementation skill, use that skill for the target
+instead of the generic `implement-issue` skill, and keep its work within that
+project. Use `dev-node` for `open-delivery-api` and `dev-react-native` for
+`open-delivery-front`, passing the full unchanged `project_ids` and the exact
+target ID to each. Confirm the target stack and its own Git repository before
+invoking the specialization. If no applicable specialization is mapped, use
+the generic implementation workflow when the project's confirmed procedures
+support it.
 
 A multi-project task is complete only when every selected project's applicable
 confirmed validations and the confirmed combined integration validation have
