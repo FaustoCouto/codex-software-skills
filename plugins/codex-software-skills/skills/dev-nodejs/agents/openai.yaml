@@ -1,0 +1,6 @@
+interface:
+  display_name: "Node.js Developer"
+  short_description: "Implement scoped changes in Node.js projects"
+  default_prompt: "Use $dev-nodejs with exact project_ids and target_project_id from workspace.yaml."
+policy:
+  allow_implicit_invocation: false

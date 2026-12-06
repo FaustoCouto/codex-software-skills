@@ -13,13 +13,11 @@ projects:
       - "npm run build"
     workflow_files:
       role_skills:
-        dev_node: "../codex-software-skills/.agents/skills/dev-node/SKILL.md"
+        dev_nodejs: "../codex-software-skills/.agents/skills/dev-nodejs/SKILL.md"
         manage_issue: "../codex-software-skills/plugins/codex-software-skills/skills/manage-issue/SKILL.md"
         qa_issue: "../codex-software-skills/plugins/codex-software-skills/skills/qa-issue/SKILL.md"
         discover_work: "../codex-software-skills/plugins/codex-software-skills/skills/discover-work/SKILL.md"
         tech_lead: "../codex-software-skills/.agents/skills/tech-lead/SKILL.md"
-        implement_issue: "../codex-software-skills/plugins/codex-software-skills/skills/implement-issue/SKILL.md"
-        run_harness: "../codex-software-skills/plugins/codex-software-skills/skills/run-harness/SKILL.md"
   - project_id: "open-delivery-front"
     display_name: "Open Delivery Front"
     path: "../open-delivery-front"
