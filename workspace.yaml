@@ -26,3 +26,9 @@ projects:
     git_remote: null
     issue_tracker: null
     validation_commands: []
+  - project_id: "codex-software-skills"
+    display_name: "Codex Software Skills"
+    path: "."
+    kind: "configuration"
+    git_remote: "https://github.com/FaustoCouto/codex-software-skills.git"
+    validation_commands: []
