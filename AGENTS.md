@@ -17,13 +17,12 @@ projetos e arquivos auxiliares dessas configurações.
   pertence à lista original; não substitua nem amplie o escopo.
 - Resolva cada `path` a partir desta pasta e leia o `AGENTS.md` mais próximo e
   os arquivos de workflow indicados no manifesto antes de trabalhar naquele
-  projeto. Execute comandos Git e de validação no repositório filho correto.
-  Valores nulos ou ausentes não confirmam remoto, tracker, repositório ou
-  comando.
-- `open-delivery-api/` e `open-delivery-front/` são pastas de projetos, não
-  conteúdo deste repositório de configuração. O `.gitignore` da raiz impede que
-  seus arquivos entrem neste repositório; isso não impede a leitura dos arquivos
-  quando o escopo solicitado os inclui.
+  projeto. Execute comandos Git e de validação no repositório do projeto, que
+  pode ser um checkout irmão deste repositório de configuração. Valores nulos ou
+  ausentes não confirmam remoto, tracker, repositório ou comando.
+- Os projetos de API e front são repositórios separados do repositório de
+  configuração. Não copie código deles para cá; use os caminhos registrados em
+  `workspace.yaml` para localizá-los.
 - Não inclua projetos de arte 3D neste workspace.
 
 ## Formato do manifesto
