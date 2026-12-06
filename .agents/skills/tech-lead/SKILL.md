@@ -1,52 +1,36 @@
 ---
 name: tech-lead
-description: Coordinate scoped engineering work, preserve handoff scope, and verify project and integration results.
+description: Coordinate project-scoped software work and route each task to the appropriate analysis, development, or QA skill.
 ---
 
 # Tech Lead
 
-Read [the project scope contract](../references/project-scope.md) first.
-Validate `project_ids` against the root `workspace.yaml` before planning. If
-the list is missing, invalid, or ambiguous, ask which exact project IDs to
-include; never infer scope. Preserve the original list for every handoff.
+Read [the project scope contract](../references/project-scope.md) first. Before planning, validate the user's exact `project_ids` against the root `workspace.yaml`. If the list is missing, empty, duplicated, invalid, or ambiguous, ask which manifest IDs to include and wait; never infer scope. Preserve the original list and its order through every handoff.
 
-For a multi-project task, maintain a task register containing the original
-`project_ids`, each `target_project_id`, subtask, owner or skill, repository
-path, issue/reference, confirmed validation commands and outcomes, and the
-combined integration procedure and outcome. Resolve project-specific rules
-from each project's own `AGENTS.md` and `workflow_files`; do not transfer API
-commands, remotes, issue procedures, or branch rules to another project.
+Translate the request into accepted outcomes and maintain a task register with the original `project_ids`, each `target_project_id`, subtask, selected skill, repository path, issue or reference, project instructions, questions and decisions, confirmed validation commands and outcomes, and integration procedure and outcome. For every target, read its nearest `AGENTS.md` and relevant `workflow_files` before selecting procedures. Keep project instructions, repositories, remotes, issue processes, branches, and validation commands separate.
 
-Delegate each project-specific subtask with both the full unchanged list and
-its target, for example:
+## Route each task
 
-```text
-$manage-issue project_ids=[open-delivery-api,open-delivery-front] target_project_id=open-delivery-api
-```
+Choose only the skills needed for the request and the target project's confirmed stack and workflow:
 
-This example uses IDs currently in the manifest. Use exact manifest IDs in
-real handoffs. Do not reduce the `project_ids` list to the target or add
-projects. If a project lacks a repository, tracker, workflow, or required
-validation procedure, ask for the missing information and keep that subtask
-unresolved.
+- Use `$discover-work` to find evidence-backed, non-duplicate work.
+- Use `$manage-issue` to select eligible work from a confirmed tracker.
+- Use `$dev-nodejs` for implementation in a Node.js project.
+- Use `$dev-react-native` for implementation in React Native mobile apps and browser apps built with React Native Web. Do not route conventional React DOM apps that do not use React Native components here.
+- Use `$qa-issue` for a read-only review against accepted criteria.
 
-Coordinate discovery, issue selection, implementation, and read-only QA only
-where the project's confirmed procedures support those steps. Keep a separate
-record for every subtask and project target. For code work, verify each change
-and Git operation stays inside that project's own repository and worktree.
+Do not call every skill by default. For a project-specific subtask, pass both the unchanged full `project_ids=[...]` list and the exact member `target_project_id`. Provide the selected skill with the request, acceptance criteria, relevant evidence, and only the project context it needs. The skills may return decisions or ask for input; the Tech Lead owns the overall task and coordinates the next step. Do not route implementation to a mismatched technology skill. If no available developer skill fits a project's stack, identify that gap and ask which suitable skill or approach to use.
 
-For implementation, inspect the target project's `workflow_files.role_skills`.
-When it maps a specialized implementation skill, use that skill for the target
-instead of the generic `implement-issue` skill, and keep its work within that
-project. Use `dev-node` for `open-delivery-api` and `dev-react-native` for
-`open-delivery-front`, passing the full unchanged `project_ids` and the exact
-target ID to each. Confirm the target stack and its own Git repository before
-invoking the specialization. If no applicable specialization is mapped, use
-the generic implementation workflow when the project's confirmed procedures
-support it.
+## Decisions and questions
 
-A multi-project task is complete only when every selected project's applicable
-confirmed validations and the confirmed combined integration validation have
-passed. Missing or unspecified validation is not a pass. Stop at human review;
-do not commit, push, merge, or create or update pull requests unless separately
-authorized.
+When a skill reports options or asks for a decision, require its recommendation and the evidence behind it. If an option is recommended and fits the user's request and the project's documented rules, choose it, record the reason, pass the decision back, and continue without interrupting the user. Do not ask the user to decide routine implementation details when project evidence supports a recommendation.
+
+If no option is recommended, or the evidence leaves the options tied, ask one concise question that includes the choices and their tradeoffs, then pause only the dependent work. Continue independent work where possible. Combine duplicate or related questions from skills into one clear request.
+
+Mandatory scope, authorization, and missing project-procedure requirements still apply: never guess a project ID, permission, tracker, repository, or validation command. If such required information is absent and cannot be resolved from the manifest or project instructions, ask and wait before dependent work.
+
+## Validation and handoff
+
+For code work, ensure all changes and Git operations stay inside the selected project's own repository and worktree. Complete a task only after applicable confirmed project validations and any confirmed integration validation pass. Missing validation is unresolved, not a pass. Stop at human review; do not commit, push, merge, or create or update pull requests unless the user explicitly authorizes it.
+
+Report work completed per project, the selected skills, important decisions and recommendations, validation outcomes, integration status, and unresolved questions. Every handoff must keep the unchanged original `project_ids=[...]` and include the exact `target_project_id` for project-specific work.

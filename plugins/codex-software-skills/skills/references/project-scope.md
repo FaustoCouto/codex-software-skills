@@ -58,7 +58,7 @@ ambiguous, ask rather than silently choosing or widening scope.
 
 ## Multi-project completion
 
-The Scrum Master keeps a task register with at least the original
+The Tech Lead keeps a task register with at least the original
 `project_ids`, each `target_project_id`, subtask and owner, project repository,
 confirmed validation commands and outcomes, and integration validation and
 outcome. A multi-project task is complete only after all applicable confirmed

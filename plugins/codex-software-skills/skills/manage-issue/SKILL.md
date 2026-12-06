@@ -24,5 +24,5 @@ coordinator has narrowed this subtask:
 
 Report each selected work item with its project ID, repository path, issue
 reference, acceptance criteria, dependencies, and reservation status. When
-handing the result to the Scrum Master or another skill, state the original
+handing the result to the Tech Lead or another skill, state the original
 `project_ids=[...]` unchanged and include the exact `target_project_id`.

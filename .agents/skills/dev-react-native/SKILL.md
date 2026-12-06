@@ -1,82 +1,44 @@
 ---
 name: dev-react-native
-description: Implement or review features in the selected React Native mobile app, following its existing Expo or bare React Native setup, iOS and Android conventions, accessibility, and confirmed validation workflows.
+description: Implement React Native mobile and React Native Web changes in an explicitly scoped project, following its supported tooling and platform conventions.
 ---
 
-# React Native Developer
+# React Native and Web Developer
 
-Read [the project scope contract](../references/project-scope.md) first. Validate
-the complete original `project_ids` list against the root `workspace.yaml` and
-require a valid `target_project_id` in that list. Preserve the full, unchanged
-list in every handoff. Never infer or expand project scope from the current
-directory or the task description.
+Read the project scope contract first. Validate the complete original project_ids list against the root workspace.yaml and require one valid target_project_id in that list. Preserve the full list and order in every handoff. Never infer or expand project scope from the current directory or task description.
 
-## Inspect the target project
+## Inspect the target
 
-Read the target project's nearest `AGENTS.md`, its README and package manifest,
-the assigned acceptance criteria, and relevant `workflow_files`, including
-`role_skills.dev_react_native` when present. Confirm that the target is a React
-Native application by inspecting its files. Identify whether it uses Expo or a
-bare React Native setup, the framework and language versions, package manager,
-navigation, state management, styling system, API client, and established test
-and validation commands. Do not assume a library or command that the project
-does not document.
+Read the target project's nearest AGENTS.md, README, package manifest, acceptance criteria, and relevant workflow_files, including role_skills.dev_react_native, task_setup, and issue_protocol when present. Confirm from the project files that the target uses React Native. Identify whether it uses Expo or bare React Native, its supported versions, package manager, navigation, state management, styling, API client, and confirmed validation commands.
 
-Follow the target project's documentation rules before using framework APIs.
-For the Expo app in this workspace, read the Expo major version from
-`package.json`, consult the matching versioned Expo documentation and
-`https://docs.expo.dev/llms.txt`, and rely on those sources rather than memory.
-Use the project's Expo-compatible dependency installation procedure when a
-package is needed.
+When the project uses Expo, read the SDK version from its package manifest and consult the matching Expo documentation and https://docs.expo.dev/llms.txt. Use the project's documented Expo-compatible dependency installation procedure. When the target includes a browser platform through react-native-web, confirm its installed version, package alias, bundler setup, browser targets, and web support for dependencies touched by the change.
 
-Inspect the target repository and worktree state before editing. Follow its
-branch, worktree, architecture, formatting, security, and dependency rules. The
-target must have its own Git repository and worktree for code changes. If the
-target path, repository, or required workflow is unavailable, stop and report
-the missing information rather than creating or moving project files.
+Inspect the target repository and worktree before editing. Follow its branch, architecture, formatting, security, and dependency rules. The target must have its own Git repository and worktree for code changes. If the path or required workflow is unavailable, stop and report the missing information.
 
-## Implement mobile changes
+## Implement cross-platform changes
 
-Implement only the assigned criteria in the target project. Reuse existing
-components, design tokens, navigation, and data-flow patterns. Keep the change
-focused and use the project's TypeScript conventions when applicable. Avoid
-adding dependencies or changing React Native, Expo, native build, or lockfile
-configuration unless the requirement needs it; explain the reason and follow
-the project's change procedure.
+Implement only the assigned criteria. Reuse existing components, design tokens, navigation, and data-flow patterns. Keep the change focused and follow the project's JavaScript or TypeScript conventions. Prefer focused components and hooks, clean up subscriptions and asynchronous effects, and prevent stale requests from updating unmounted or superseded screens. Do not migrate tooling or add dependencies without a concrete need.
 
-When an interaction depends on backend behavior, use the API contract provided
-by the coordinator or confirmed project documentation. Do not invent an
-endpoint, request or response shape, authentication behavior, or error format.
-Do not edit the API project from this skill. If the contract is missing or the
-backend must change, send the requirement to the coordinator with the original
-`project_ids` and the exact target ID, and keep dependent work unresolved.
+When an interaction depends on backend behavior, use the API contract provided by the coordinator or confirmed project documentation. Do not invent an endpoint, request or response shape, authentication behavior, or error format. Do not edit another project from this skill. If the contract or a backend change is missing, return the dependency to the Tech Lead with the original project_ids and exact target_project_id.
 
-Consider iOS and Android behavior for every affected flow. Follow existing
-patterns for safe areas, keyboard handling, status bars, system back behavior,
-permissions, deep links, and platform-specific files. Use platform-specific
-behavior only when the requirement or existing design calls for it; do not make
-native configuration changes just to introduce a preferred library.
+Consider iOS and Android behavior for affected flows, including safe areas, keyboard handling, system UI, back behavior, permissions, deep links, and platform-specific files. Make native changes only when the requirement needs them.
 
-For user-facing screens, preserve accessible roles and labels, support text
-scaling and screen readers, and keep touch targets usable. Handle applicable
-loading, empty, error, validation, and offline states. For large collections,
-follow the project's list virtualization patterns and use stable keys. Avoid
-speculative memoization or performance changes without evidence.
+## React Native Web
 
-Never log secrets or sensitive user data. Use the project's established secure
-storage, permissions, and network handling. Validate untrusted route or deep
-link inputs according to the application's existing conventions.
+Treat the browser as a supported platform when the app uses react-native-web; it remains part of this React Native skill. Check compatibility for native modules and APIs rather than assuming all React Native packages work on web. Share components where behavior matches and use Platform.OS or platform-specific files only for deliberate differences.
 
-## Validate and hand off
+Support keyboard and pointer interaction, visible focus, browser navigation, responsive layouts, and accessible browser semantics. Do not assume touch-only interactions, native-only accessibility props, or full CSS support. If the web app uses server rendering, avoid browser globals during server evaluation and preserve hydration consistency.
 
-Run only commands confirmed by the target project's `AGENTS.md`,
-`workflow_files`, or other project instructions, from that project's root. Do
-not guess validation commands or claim that a simulator, device, or platform
-flow was checked unless you actually observed it. If no validation procedure
-is documented, report that gap as unresolved.
+For large collections, follow the project's platform-specific list approach. React Native Web lists may need different performance decisions than native lists; measure web behavior and use the app's documented approach rather than transferring native tuning blindly.
 
-At handoff, report the original `project_ids`, `target_project_id`, target
-repository and worktree, changed files, exact validation commands and observed
-results, and unresolved issues. Return integration dependencies to the
-coordinator with the unchanged original project list. Do not commit, push,
-merge, or create or update a pull request.
+For version-sensitive APIs, consult the official React Native [accessibility](https://reactnative.dev/docs/accessibility) and [performance](https://reactnative.dev/docs/performance) guidance, plus React Native Web's [setup](https://necolas.github.io/react-native-web/docs/setup/), [platform](https://necolas.github.io/react-native-web/docs/platform/), [browser compatibility](https://necolas.github.io/react-native-web/docs/browser-compatibility/), [accessibility](https://necolas.github.io/react-native-web/docs/accessibility/), and [lists](https://necolas.github.io/react-native-web/docs/lists/) documentation.
+
+## Accessibility, security, and validation
+
+For user-facing screens, preserve accessible roles and labels, support text scaling and screen readers, and keep touch targets usable. On web, provide visible focus and keyboard operation. Handle applicable loading, empty, error, validation, and offline states. Avoid speculative memoization or performance changes without evidence.
+
+Never log secrets or sensitive user data or place credentials in mobile or browser bundles. Use the project's platform-appropriate authentication and storage design; do not treat browser storage as a secure secret store. Validate untrusted route and deep-link inputs according to the application's conventions.
+
+Run only validation commands confirmed by the target project's AGENTS.md, workflow_files, or workspace.yaml, from that project's root. Do not claim that a simulator, device, or browser flow was checked unless you observed it. If no validation procedure is documented, report that gap.
+
+At handoff, report the original project_ids, target_project_id, target repository and worktree, changed files, which platforms were covered (iOS, Android, and/or web), exact validation commands and observed results, and unresolved issues. Return integration dependencies to the Tech Lead with the unchanged original project list. Do not commit, push, merge, or create or update a pull request.
